@@ -17,14 +17,45 @@ h1{margin:20px 0 24px;font-size:36px;line-height:1.1}
 a{display:block;width:100%;max-width:360px;padding:20px;border-radius:18px;background:#ffd21f;color:#24330b;font-size:26px;font-weight:800;text-decoration:none}
 a:active{background:#f2bd00}
 a:focus-visible{outline:4px solid #fff;outline-offset:4px}
-p{margin:12px 0 0;max-width:360px}
+p,ol{margin:12px 0 0;max-width:360px}
+[hidden]{display:none!important}
+#boton[aria-disabled]{background:#f3e7b0;pointer-events:none;font-size:22px}
+#boton[aria-disabled]::before{content:"";display:inline-block;width:22px;height:22px;margin-right:12px;vertical-align:-3px;border:4px solid #24330b;border-right-color:transparent;border-radius:50%;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(1turn)}}
+#estado{width:100%;max-width:360px;margin-top:16px;padding:18px;border-radius:18px;background:#fff;color:#24330b;text-align:left}
+#estado strong{font-size:22px}
+#estado ol{padding-left:24px}
+#estado a{margin-top:16px;padding:12px;background:#24421f;color:#fff;font-size:18px;text-align:center}
 </style>
 </head>
 <body>
 <img src="icono.jpg" alt="" width="220" height="220">
 <h1>Bolero</h1>
-<a href="https://github.com/PiPa1337/Bolero-descargas/releases/latest/download/Bolero.apk">Descargar</a>
-<p>Para Android, 235 MB</p>
-<p>Cuando termine, abrí el archivo y aceptá el permiso para instalar. Si ya tenés Bolero, instalalo encima sin borrar el anterior.</p>
+<a id="boton" href="https://github.com/PiPa1337/Bolero-descargas/releases/latest/download/Bolero.apk">Descargar</a>
+<p id="info">Para Android, 235 MB</p>
+<div id="estado" role="status" hidden>
+<strong>Mirá la descarga en tus notificaciones</strong>
+<ol>
+<li>Deslizá el dedo desde arriba de la pantalla para ver el avance. Son 235 MB y puede tardar varios minutos.</li>
+<li>Cuando termine, tocá <b>Bolero.apk</b>.</li>
+<li>Aceptá el permiso para instalar. Si ya tenés Bolero, instalalo encima sin borrar el anterior.</li>
+</ol>
+<a id="otra" href="https://github.com/PiPa1337/Bolero-descargas/releases/latest/download/Bolero.apk">No empezó, probar otra vez</a>
+</div>
+<script>
+const boton=document.getElementById('boton'),estado=document.getElementById('estado'),info=document.getElementById('info'),ua=navigator.userAgent;
+// Los navegadores dentro de otras apps suelen ignorar las descargas.
+if(/Android/.test(ua)&&/; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(ua)){
+  boton.href='intent://pipa1337.github.io/Bolero-descargas/#Intent;scheme=https;package=com.android.chrome;end';
+  boton.textContent='Abrir en Chrome';
+  info.textContent='Desde esta app no se puede descargar. En Chrome, tocá Descargar.';
+}else{
+  if(/iPhone|iPad/.test(ua))info.textContent='Bolero funciona sólo en Android. En iPhone no se puede instalar.';
+  boton.addEventListener('click',()=>{
+    setTimeout(()=>{boton.textContent='Iniciando la descarga';boton.setAttribute('aria-disabled','true')},0);
+    setTimeout(()=>{boton.hidden=info.hidden=true;estado.hidden=false;estado.scrollIntoView({block:'nearest'})},3000);
+  });
+}
+</script>
 </body>
 </html>
